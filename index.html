@@ -1,0 +1,972 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div class="vt-bands" aria-hidden="true"><span style="view-transition-name:vt-band-1"></span><span style="view-transition-name:vt-band-2"></span><span style="view-transition-name:vt-band-3"></span><span style="view-transition-name:vt-band-4"></span><span style="view-transition-name:vt-band-5"></span></div>
+<title>Ikigai Technologies (Copy)</title>
+
+
+
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="view-transition" content="same-origin">
+<script>if(location.hash){document.documentElement.style.scrollBehavior='auto';addEventListener('load',()=>{document.documentElement.style.scrollBehavior=''})}</script>
+
+<meta content="Ikigai Technologies architects A.I. workflow systems and builds mobile platforms. Where technology meets purpose. Miami, Florida." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Shippori+Mincho:wght@400;500;600&amp;family=Noto+Sans+JP:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+/* page swap itself is instant — the 5 bands below carry the transition */
+::view-transition-old(root),::view-transition-new(root){animation:none}
+.vt-bands{position:fixed;inset:0;z-index:999999;display:flex;pointer-events:none}
+.vt-bands span{flex:1 0 20%;display:block}
+::view-transition-old(vt-band-1),::view-transition-old(vt-band-2),::view-transition-old(vt-band-3),::view-transition-old(vt-band-4),::view-transition-old(vt-band-5),
+::view-transition-new(vt-band-1),::view-transition-new(vt-band-2),::view-transition-new(vt-band-3),::view-transition-new(vt-band-4),::view-transition-new(vt-band-5){display:none}
+::view-transition-group(vt-band-1),::view-transition-group(vt-band-2),::view-transition-group(vt-band-3),::view-transition-group(vt-band-4),::view-transition-group(vt-band-5){animation:.5s cubic-bezier(.2,.8,.2,1) both vt-band-wipe;background:var(--sumi)}
+::view-transition-group(vt-band-1){animation-delay:0ms}
+::view-transition-group(vt-band-2){animation-delay:50ms;background:var(--vermillion)}
+::view-transition-group(vt-band-3){animation-delay:100ms}
+::view-transition-group(vt-band-4){animation-delay:150ms;background:var(--vermillion)}
+::view-transition-group(vt-band-5){animation-delay:200ms}
+@keyframes vt-band-wipe{0%{clip-path:inset(0 0 100% 0)}45%,55%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+:root{
+  --washi:#0B0A09;
+  --washi-2:#141311;
+  --ink:#F2EDE0;
+  --ink-2:rgba(242,237,224,.68);
+  --ink-3:rgba(242,237,224,.42);
+  --sumi:#171513;
+  --vermillion:#E04A33;
+  --vermillion-soft:rgba(214,64,43,.12);
+  --glass:rgba(255,255,255,.045);
+  --glass-brd:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.10);
+  --shadow:0 1px 1px rgba(0,0,0,.4),0 24px 60px -24px rgba(0,0,0,.7);
+  --r:32px;
+  color-scheme:dark;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --jp:"Noto Sans JP","Hiragino Sans",sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sf);
+  background:var(--washi);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+/* washi grain */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,nav,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ───── NAV (floating glass) ───── */
+nav{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px}
+.nav-pill{
+  display:flex;align-items:center;gap:28px;
+  padding:10px 12px 10px 20px;border-radius:999px;
+  background:rgba(20,19,17,.62);
+  backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 8px 30px -10px rgba(0,0,0,.6);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.01em}
+.brand .mark{width:22px;height:22px}
+.brand small{font-family:var(--jp);font-weight:400;color:var(--ink-3);font-size:12px;margin-left:2px}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{font-size:13px;color:var(--ink-2);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-btn{font-size:13px;font-weight:500;color:#0B0A09;background:var(--ink);padding:9px 18px;border-radius:999px;transition:transform .2s,background .2s}
+.nav-btn:hover{background:var(--vermillion);color:#fff;transform:scale(1.03)}
+
+/* ───── HERO ───── */
+.hero{position:relative;min-height:min(100svh,960px);display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 0 90px;overflow:hidden}
+.sun{
+  position:absolute;left:50%;top:46%;width:min(62vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#EE6A4C 0%,var(--vermillion) 55%,#B52E1C 100%);
+  filter:blur(1px);opacity:.92;
+  box-shadow:0 60px 140px -40px rgba(214,64,43,.55);
+  animation:breathe 9s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+.enso{position:absolute;left:50%;top:46%;width:min(88vw,880px);transform:translate(-50%,-50%) rotate(-18deg);opacity:.55;pointer-events:none}
+.enso path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:1900;stroke-dashoffset:1900;animation:draw 3.2s .3s cubic-bezier(.65,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-glass{
+  position:relative;z-index:2;max-width:860px;margin:0 auto;padding:56px 52px 52px;border-radius:44px;
+  background:rgba(18,17,15,.55);
+  backdrop-filter:saturate(170%) blur(30px);-webkit-backdrop-filter:saturate(170%) blur(30px);
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.8);
+}
+.kanji-tag{font-family:var(--mincho);font-size:15px;letter-spacing:.5em;color:var(--vermillion);margin-bottom:22px;padding-left:.5em}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.hero h1 em{font-style:normal;font-family:var(--mincho);font-weight:500;letter-spacing:-.02em;color:var(--vermillion)}
+.hero p.sub{margin:24px auto 36px;max-width:520px;font-size:clamp(17px,2vw,20px);color:var(--ink-2);font-weight:400;letter-spacing:-.01em}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:14px 26px;border-radius:999px;transition:transform .25s,background .25s,box-shadow .25s}
+.btn.solid{background:var(--ink);color:#0B0A09}
+.btn.solid:hover{background:var(--vermillion);color:#fff;transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(214,64,43,.5)}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.loc{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);z-index:2}
+
+/* ───── SECTION BASICS ───── */
+section{padding:120px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500;color:var(--vermillion);margin-bottom:16px}
+.eyebrow .jp{font-family:var(--mincho);font-size:15px;color:var(--ink-3)}
+h2.big{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:780px}
+h2.big em{font-style:normal;font-family:var(--mincho);font-weight:500;color:var(--vermillion)}
+.lede{font-size:19px;color:var(--ink-2);max-width:560px;margin-top:18px;letter-spacing:-.01em}
+.head{margin-bottom:56px}
+
+/* ───── BENTO ───── */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{
+  position:relative;border-radius:var(--r);padding:40px;overflow:hidden;
+  background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--shadow);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 2px rgba(0,0,0,.4),0 32px 70px -22px rgba(0,0,0,.85);border-color:rgba(255,255,255,.16)}
+.card.dark{background:var(--sumi);color:#F4F0E6;border-color:rgba(255,255,255,.1)}
+.card.dark .muted{color:rgba(244,240,230,.6)}
+.card.red{background:var(--vermillion);color:#fff;border-color:rgba(255,255,255,.2)}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}.c3{grid-column:span 3}
+.card h3{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.card p{font-size:17px;color:var(--ink-2);letter-spacing:-.01em}
+.card.dark p{color:rgba(244,240,230,.65)}
+.muted{color:var(--ink-3)}
+.kj{font-family:var(--mincho);font-size:15px;letter-spacing:.2em;color:var(--vermillion);display:block;margin-bottom:18px}
+.card.dark .kj{color:#EE6A4C}
+.ghost-kj{position:absolute;right:26px;bottom:-30px;font-family:var(--mincho);font-size:200px;line-height:1;color:rgba(255,255,255,.035);pointer-events:none;user-select:none}
+.card.dark .ghost-kj{color:rgba(255,255,255,.04)}
+.ticks{list-style:none;margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.ticks li{font-size:13px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink-2)}
+.card.dark .ticks li{background:rgba(255,255,255,.09);color:rgba(244,240,230,.8)}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--vermillion-soft);color:var(--vermillion);margin-bottom:28px}
+.ico svg{width:24px;height:24px}
+.card.dark .ico{background:rgba(238,106,76,.16);color:#EE6A4C}
+
+/* stats strip */
+.stats .card{padding:34px 34px 30px}
+.stat-n{font-size:clamp(44px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat-n small{font-family:var(--mincho);font-weight:500;font-size:.5em;color:var(--vermillion);margin-left:2px}
+.stat-l{font-size:13px;color:var(--ink-3);margin-top:10px;letter-spacing:.02em}
+
+/* ───── PORTFOLIO ───── */
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pi{
+  position:relative;display:flex;flex-direction:column;min-height:280px;padding:28px;border-radius:30px;overflow:hidden;
+  background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--shadow);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .5s;
+}
+.pi:hover{transform:translateY(-5px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);box-shadow:0 2px 2px rgba(0,0,0,.4),0 32px 70px -22px rgba(0,0,0,.85)}
+.logo{
+  width:76px;height:76px;border-radius:22px;display:grid;place-items:center;margin-bottom:auto;
+  background:transparent;color:var(--ink);
+  transition:background .35s,color .35s,transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.logo svg{width:42px;height:42px}
+.logo img{width:100%;height:100%;object-fit:contain;border-radius:inherit}
+.pi:hover .logo{background:var(--ink);color:#0B0A09;transform:rotate(-4deg) scale(1.05)}
+.pi:hover .logo .acc{stroke:var(--vermillion)}
+.pi:hover .logo .acc.f{fill:var(--vermillion);stroke:none}
+.logo .acc{stroke:var(--vermillion);transition:stroke .35s,fill .35s}
+.logo .acc.f{fill:var(--vermillion);stroke:none}
+.pi .t{font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:36px}
+.pi .s{font-size:15px;color:var(--ink-3);margin-top:6px}
+.pi .n{position:absolute;top:26px;right:28px;font-family:var(--mincho);font-size:15px;color:var(--ink-3)}
+.pi.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;padding:28px 34px;gap:26px}
+.pi.wide .logo{margin-bottom:0;flex-shrink:0}
+.pi.wide .t{margin-top:0}
+
+/* ───── PHILOSOPHY ───── */
+.phil{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.venn-card{aspect-ratio:1;border-radius:44px;padding:28px;display:grid;place-items:center}
+.venn-card svg{width:100%;height:100%}
+.quote{margin-top:34px;padding-left:22px;border-left:2px solid var(--vermillion);font-family:var(--mincho);font-size:22px;line-height:1.6;color:var(--ink)}
+
+/* ───── PATH ───── */
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.step{padding:34px 28px 30px;min-height:280px;display:flex;flex-direction:column}
+.step .num{font-family:var(--mincho);font-size:44px;color:var(--vermillion);line-height:1;margin-bottom:auto}
+.step h4{font-size:20px;font-weight:600;letter-spacing:-.025em;margin:40px 0 10px}
+.step p{font-size:15px;line-height:1.55}
+.step .k{font-family:var(--mincho);font-size:13px;letter-spacing:.3em;color:var(--ink-3);margin-top:16px}
+
+/* ───── MANAGEMENT ───── */
+.mgmt{display:grid;grid-template-columns:420px 1fr;gap:16px;align-items:stretch}
+.portrait{padding:0;min-height:560px;background:#000}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% center;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.portrait:hover img{transform:scale(1.04)}
+.portrait::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,0) 45%)}
+.portrait .cap{position:absolute;left:30px;right:30px;bottom:28px;z-index:2;color:#F4F0E6}
+.portrait .cap b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em}
+.portrait .cap span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#EE6A4C}
+.bio{padding:48px}
+.bio p{font-size:18px;line-height:1.7;color:var(--ink-2);margin-bottom:20px}
+.bio p b{color:var(--ink);font-weight:600}
+.creds{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);display:grid;gap:10px}
+.creds div{display:flex;gap:12px;align-items:baseline;font-size:14px;color:var(--ink-2)}
+.creds div::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--vermillion);flex-shrink:0;transform:translateY(-2px)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.fact{padding:26px 28px}
+.fact .l{font-size:12px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+.fact .v{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.team .card{padding:36px}
+.team h4{font-size:21px;font-weight:600;letter-spacing:-.025em;margin-bottom:10px}
+.team p{font-size:16px}
+
+/* ───── TESTIMONIAL ───── */
+.testi{text-align:center;padding:140px 0}
+.testi blockquote{font-family:var(--mincho);font-size:clamp(24px,3.4vw,40px);line-height:1.45;max-width:860px;margin:0 auto;font-weight:400}
+.testi cite{display:block;margin-top:30px;font-style:normal;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.testi .q{font-family:var(--mincho);font-size:90px;line-height:.5;color:var(--vermillion);display:block;margin-bottom:10px}
+
+/* ───── CTA ───── */
+.cta{position:relative;border-radius:48px;padding:110px 40px;text-align:center;overflow:hidden;background:var(--sumi);color:#F4F0E6;border:1px solid rgba(255,255,255,.1)}
+.cta .sun2{position:absolute;left:50%;bottom:-340px;width:620px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 40% 30%,#EE6A4C,var(--vermillion) 60%,#8E2314);opacity:.95;filter:blur(2px)}
+.cta > *{position:relative;z-index:2}
+.cta h2{font-size:clamp(36px,6vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1.03}
+.cta h2 em{font-style:normal;font-family:var(--mincho);font-weight:500;color:#EE6A4C}
+.cta p{margin:20px auto 36px;color:rgba(244,240,230,.65);font-size:19px;max-width:480px}
+.cta .btn.solid{background:#F4F0E6;color:#0B0A09}
+.cta .btn.solid:hover{background:#fff;color:#0B0A09}
+.cta .btn.ghost{background:rgba(255,255,255,.1);color:#F4F0E6;border-color:rgba(255,255,255,.2)}
+.cta .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.cta .mail{margin-top:56px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,240,230,.7)}
+.cta .mail a{color:#fff;border-bottom:1px solid rgba(255,255,255,.35)}
+
+/* ───── FOOTER ───── */
+footer{padding:48px 0 56px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.foot .brand{color:var(--ink)}
+.foot ul{display:flex;gap:24px;list-style:none}
+.foot a:hover{color:var(--ink)}
+
+/* ───── FLIP CARDS ───── */
+.pi{padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;perspective:1400px;cursor:pointer;min-height:280px;outline:none;-webkit-tap-highlight-color:transparent}
+.pi:hover{background:none;border:none;box-shadow:none;transform:none}
+.pi-in{position:relative;width:100%;height:100%;min-height:280px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+.pi.flipped .pi-in{transform:rotateY(180deg)}
+.pi:not(.flipped):hover .pi-in{transform:translateY(-5px)}
+.face{position:absolute;inset:0;border-radius:30px;padding:28px;display:flex;flex-direction:column;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--glass-brd)}
+.face.front{background:#141311;box-shadow:var(--shadow);transition:border-color .3s,background .3s}
+.face.front::after{content:'↻';position:absolute;right:26px;bottom:22px;font-size:18px;color:var(--ink-3);transition:color .3s,transform .6s}
+.pi:hover .face.front{background:#1a1816;border-color:rgba(255,255,255,.16)}
+.pi:hover .face.front::after{color:var(--vermillion);transform:rotate(180deg)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#2c1610 0%,#171311 62%);border-color:rgba(224,74,51,.4);justify-content:space-between}
+.face.back .hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vermillion)}
+.face.back .bt{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.face.back .bd{font-size:15px;line-height:1.55;color:var(--ink-2);margin-top:12px}
+.face.back .back-hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.face.front .s{padding-right:34px}
+.pi:focus-visible .face{outline:2px solid var(--vermillion);outline-offset:3px}
+@media(max-width:560px){.pi,.pi-in{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.pi-in{transition-duration:.01s}}
+
+/* static (non-flip) portfolio card — links to a case-study page */
+.pi.static{display:flex;flex-direction:column;padding:28px;border-radius:30px;background:#141311;border:1px solid var(--glass-brd);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,box-shadow .5s}
+.pi.static:hover{background:#1a1816;border-color:rgba(255,255,255,.16);transform:translateY(-5px)}
+.pi.static::after{content:'→';position:absolute;right:26px;bottom:22px;font-size:18px;color:var(--ink-3);transition:color .3s,transform .3s}
+.pi.static:hover::after{color:var(--vermillion);transform:translateX(3px)}
+.pi.static:focus-visible{outline:2px solid var(--vermillion);outline-offset:3px}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:1000px){
+  .c7,.c5,.c4,.c6,.c8,.c3{grid-column:span 12}
+  .stats .c3{grid-column:span 6}
+  .pf{grid-template-columns:repeat(2,1fr)}
+  .phil{grid-template-columns:1fr;gap:40px}
+  .path{grid-template-columns:repeat(2,1fr)}
+  .mgmt{grid-template-columns:1fr}
+  .portrait{min-height:520px}
+  .facts,.team{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-glass{padding:40px 26px}
+}
+@media(max-width:560px){
+  section{padding:84px 0}
+  .path{grid-template-columns:1fr}
+  .pf{grid-template-columns:1fr}
+  .pi.wide{grid-column:auto}
+  .card{padding:30px}
+  .bio{padding:32px}
+  .cta{padding:80px 24px;border-radius:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .sun{animation:none}
+  .enso path{animation:none;stroke-dashoffset:0}
+}
+
+/* ───── APPLE PASS: scale, space, glass ───── */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.nav-pill{background:rgba(24,22,20,.55)!important;backdrop-filter:saturate(180%) blur(28px)!important;-webkit-backdrop-filter:saturate(180%) blur(28px)!important;border:1px solid rgba(255,255,255,.08)!important}
+.hero{align-items:flex-start;padding:0}
+.hero-glass{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:max(150px,min(19vh,170px)) 24px 0!important;max-width:1080px}
+.hero h1{font-size:clamp(46px,9.6vw,120px);letter-spacing:-.055em;line-height:.97}
+.hero p.sub{font-size:clamp(19px,2.3vw,28px);max-width:700px;line-height:1.28;letter-spacing:-.015em;margin:30px auto 40px}
+.hero .btn{padding:15px 30px;font-size:16px}
+.sun{top:max(78%,660px)!important;bottom:auto!important;left:50%;width:min(120vw,1240px);transform:translateX(-50%)!important;animation:rise 10s ease-in-out infinite!important;
+  background:radial-gradient(circle at 50% 18%,#F2735A 0%,#E04A33 38%,#9C2A1A 78%,#5a1710 100%)!important;opacity:1!important;filter:none!important;
+  box-shadow:0 -30px 140px -10px rgba(224,74,51,.55),0 -2px 0 rgba(255,255,255,.18) inset!important}
+@keyframes rise{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-1.2%)}}
+.enso{display:none!important}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to top,#0B0A09,rgba(11,10,9,0));pointer-events:none;z-index:1}
+section{padding:150px 0}
+#management{padding-bottom:30px}
+.offices{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.offices .olabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#D9A441;margin-right:4px;text-shadow:0 1px 8px rgba(0,0,0,.9)}.offices .chip{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(20,18,16,.62);border:1px solid rgba(242,237,224,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:#F2EDE0}.offices .flag{width:22px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(242,237,224,.25)}
+.testi{padding-top:20px!important;padding-bottom:110px!important}
+.head{text-align:center;margin-bottom:72px}
+.head .eyebrow{justify-content:center}
+h2.big{font-size:clamp(40px,6.6vw,84px);letter-spacing:-.05em;line-height:1.02}
+.head h2.big{margin-left:auto;margin-right:auto;max-width:960px}
+.head .lede{margin:22px auto 0;max-width:640px;font-size:clamp(18px,2vw,24px);line-height:1.35;letter-spacing:-.012em}
+.card,.card.dark{border-radius:36px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -40px rgba(0,0,0,.8)}
+.ticks.trim li{border:1px solid rgba(217,164,65,.6)!important;background:rgba(217,164,65,.09)!important;color:#EBCB86!important}
+.card.gold{border-color:rgba(217,164,65,.38)!important;box-shadow:inset 0 1px 0 rgba(217,164,65,.18),0 0 0 1px rgba(217,164,65,.08),0 30px 70px -40px rgba(217,164,65,.35)!important}
+.card.gold .kj{color:#D9A441}
+.hero .btn{margin-top:4px}
+.cta{background:#0B0A09 url('cta-tech.jpg?v=4') center/cover no-repeat!important}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,10,9,.55) 0,rgba(11,10,9,.2) 55%,rgba(11,10,9,0) 80%);z-index:1;pointer-events:none}
+.cta .sun2{display:none!important}
+.ticks.trim-red li{border:1px solid rgba(238,106,76,.65)!important;background:rgba(224,74,51,.10)!important;color:#F6B4A4!important}
+.card:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 80px -30px rgba(0,0,0,.9)}
+.btn{padding:15px 30px;font-size:16px}
+@media(max-width:700px){section{padding:96px 0}#management{padding-bottom:20px}.testi{padding-top:10px!important;padding-bottom:80px!important}.head{margin-bottom:48px}.sun{top:max(74%,600px)!important;width:170vw}.hero-glass{padding-top:max(120px,min(15vh,130px))!important}}
+
+/* ───── FOOTER (full) ───── */
+footer{padding:80px 0 40px;margin-top:40px;border-top:1px solid var(--line)}
+.ft{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:48px}
+.ft .about .brand{zoom:1.265}
+.ft .about p{margin-top:18px;font-size:15px;color:var(--ink-2);max-width:340px}
+.social{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1.5px solid rgba(224,74,51,.75);box-shadow:0 0 0 3px rgba(217,164,65,.14);color:var(--ink-2);transition:background .3s,color .3s,transform .3s,border-color .3s}
+.social a:hover{background:var(--vermillion);border-color:var(--vermillion);color:#fff;transform:translateY(-2px)}
+.social svg{width:17px;height:17px;fill:currentColor}
+.ft-bottom .offices{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ft-bottom .olabel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#D9A441;margin-right:2px}.ft-bottom .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:999px;background:rgba(242,237,224,.05);border:1px solid rgba(242,237,224,.16);font-size:13px;color:#F2EDE0}.ft-bottom .flag{width:20px;height:14px;border-radius:3px;box-shadow:0 0 0 1px rgba(242,237,224,.25)}
+.ft h5{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:18px;font-weight:700}
+.ft ul{list-style:none;display:grid;gap:12px}
+.ft ul a{font-size:14px;color:var(--ink-2);transition:color .2s}
+.ft ul a:hover,.ft-bottom a:hover{color:var(--ink)}
+.ft-bottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr;gap:40px}.ft .about{grid-column:1/-1}}
+</style>
+
+<style>
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.lang button{font:inherit;font-size:11px;font-weight:600;letter-spacing:.06em;color:#A69F90;background:none;border:0;border-radius:999px;padding:5px 9px;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{color:#F2EDE0}
+.lang button[aria-pressed=true]{background:#F2EDE0;color:#14110F}
+.lang button:focus-visible{outline:2px solid #E04A33;outline-offset:1px}
+@media(max-width:560px){.nav-pill{gap:10px!important;padding-left:14px!important}.brand small{display:none}.lang button{padding:5px 8px}}
+</style>
+
+
+<!-- NAV -->
+<nav>
+<div class="nav-pill">
+<a class="brand" href="#top">
+<svg class="mark" fill="none" viewbox="0 0 60 60"><circle cx="30" cy="18" r="12" stroke="#F2EDE0" stroke-width="2.4"></circle><circle cx="18" cy="30" r="12" stroke="#F2EDE0" stroke-width="2.4"></circle><circle cx="42" cy="30" r="12" stroke="#F2EDE0" stroke-width="2.4"></circle><circle cx="30" cy="42" r="12" stroke="#2FD4C8" stroke-width="2.4"></circle><circle cx="30" cy="30" fill="#D6402B" r="4"></circle></svg>
+      Ikigai <small>生き甲斐</small>
+</a>
+<ul class="nav-links">
+<li><a data-i="992a0f05" href="#services">Services</a></li>
+<li><a data-i="0f926353" href="#work">Work</a></li>
+<li><a data-i="e5348e0c" href="#philosophy">Philosophy</a></li>
+<li><a data-i="fe4dbcab" href="#management">Management</a></li>
+<li><a data-i="8f7f4c1c" href="about.html">About</a></li>
+</ul>
+<div aria-label="Language" class="lang" role="group"><button aria-label="English" aria-pressed="true" data-lang="en" type="button">EN</button><button aria-label="Português" aria-pressed="false" data-lang="pt" type="button">PT</button><button aria-label="Español" aria-pressed="false" data-lang="es" type="button">ES</button></div>
+<a class="nav-btn" data-begin="" data-i="7373ef46" href="#begin">Get in touch</a>
+</div>
+</nav>
+<main id="top">
+<!-- HERO -->
+<header class="hero">
+<div aria-hidden="true" class="sun"></div>
+<svg aria-hidden="true" class="enso" viewbox="0 0 800 800"><path d="M400 70 C 610 62 745 215 735 405 C 726 600 568 735 392 730 C 215 724 78 590 72 410 C 68 275 140 160 260 108"></path></svg>
+<div class="wrap">
+<div class="hero-glass rv in">
+<div class="kanji-tag">生き甲斐 · 技術</div>
+<h1 data-i="3cf951d1">Where technology<br/>meets <em>purpose.</em></h1>
+<p class="sub" data-i="1a724fb5">We architect A.I. workflow systems and build the mobile platforms that ambitious companies grow into.</p>
+<div class="btns">
+<a class="btn solid" data-i="b46c9073" href="#services">Explore services</a>
+<a class="btn ghost" data-i="da394cea" href="#work">See our work</a>
+</div>
+</div>
+</div>
+<div class="loc" data-i="95eb7466">Miami, Florida · Est. 2026</div>
+</header>
+<!-- SERVICES -->
+<section id="services">
+<div class="wrap">
+<div class="head rv">
+<div class="eyebrow" data-i="8b70db36">What we do <span class="jp">事業</span></div>
+<h2 class="big" data-i="35f98c3c">Two disciplines. <em>One</em> standard of craft.</h2>
+</div>
+<div class="bento">
+<div class="card dark c7 rv">
+<span class="kj">知能 · INTELLIGENCE</span>
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="12" r="2.5"></circle><circle cx="4.5" cy="6" r="1.8"></circle><circle cx="19.5" cy="6" r="1.8"></circle><circle cx="4.5" cy="18" r="1.8"></circle><circle cx="19.5" cy="18" r="1.8"></circle><path d="M6 7l4.4 3.4M18 7l-4.4 3.4M6 17l4.4-3.4M18 17l-4.4-3.4"></path></svg></div>
+<h3 data-i="91c9d791">A.I. Workflow Architecture</h3>
+<p data-i="7dd1d42d">We design intelligent automation systems that remove bottlenecks, accelerate decisions, and scale with your ambition — from LLM pipeline design to enterprise-wide integration.</p>
+<ul class="ticks trim-red"><li data-i="c70995fe">Custom LLM pipelines</li><li data-i="d7ad1c5c">Process orchestration</li><li data-i="5b3ac2e9">Intelligent data routing</li><li data-i="5ea8b533">A.I. agent deployment</li><li data-i="c50aeb4b">Workflow optimization</li><li data-i="56ab1668">Retrieval-augmented search</li><li data-i="c94e84e7">Model evaluation and guardrails</li><li data-i="fac4fc3f">Systems and API integration</li><li data-i="e14ae662">Data pipelines and analytics</li></ul>
+<span class="ghost-kj">知</span>
+</div>
+<div class="card c5 rv d1 gold">
+<span class="kj">形 · FORM</span>
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="19" rx="2.5" width="10" x="7" y="2.5"></rect><path d="M10.5 18.5h3"></path></svg></div>
+<h3 data-i="f9b7aa4b">Mobile App &amp; Platform Development</h3>
+<p data-i="0db47ad9">From concept to App Store, we build products people love and investors notice — engineered and designed as one.</p>
+<ul class="ticks trim"><li data-i="2dfc5c08">iOS &amp; Android</li><li data-i="07c7eef9">Cross-platform</li><li data-i="3caa3de8">Backend APIs</li><li data-i="b4e37084">UI/UX systems</li><li data-i="4c348b5e">Cloud infrastructure</li><li data-i="c409a00b">App Store launch and support</li></ul>
+<span class="ghost-kj">形</span>
+</div>
+</div>
+</div>
+</section>
+<!-- WORK -->
+<section id="work" style="padding-top:40px">
+<div class="wrap">
+<div class="head rv">
+<div class="eyebrow" data-i="8a4e0676">Client portfolio <span class="jp">実績</span></div>
+<h2 class="big" data-i="584459e9">Selected <em>work.</em></h2>
+<p class="lede" data-i="65ce4d95">Eight flagship brands across live events, fan engagement, mobile and A.I. workflow.</p>
+</div>
+<div class="pf">
+<!-- To use an official logo, replace the <svg> inside .logo with: <img src="logo.png" alt="Name logo"> -->
+<a aria-label="StageSync case study" class="pi rv static" href="work/stagesync.html">
+<span class="n">一</span>
+<div class="logo"><img src="logos/stagesync.png?v=5" alt="StageSync logo" loading="lazy"></div>
+<div class="t" data-i="c2e4753b">StageSync</div><div class="s" data-i="3e935b0d">Event technology</div>
+</a>
+<a aria-label="Upstream case study" class="pi rv d1 static" href="work/upstream.html">
+<span class="n">二</span>
+<div class="logo"><img src="logos/upstream.png?v=3" alt="Upstream logo" loading="lazy"></div>
+<div class="t" data-i="6b8723ed">Upstream</div><div class="s" data-i="7115c796">Platform development</div>
+</a>
+<a aria-label="T Squared Apparel case study" class="pi rv d2 static" href="work/t-squared-apparel.html">
+<span class="n">三</span>
+<div class="logo"><img src="logos/tsquared.png?v=3" alt="T Squared Fashions logo" loading="lazy"></div>
+<div class="t" data-i="e9dac18c">T Squared Apparel</div><div class="s" data-i="ffd9a02f">Custom apparel &amp; accessories</div>
+</a>
+<a aria-label="Passista case study" class="pi rv d3 static" href="work/passista.html">
+<span class="n">四</span>
+<div class="logo"><img src="logos/passista.png?v=4" alt="Passista logo" loading="lazy"></div>
+<div class="t" data-i="4a6c6b66">Passista</div><div class="s" data-i="105f5528">Mobile application</div>
+</a>
+<a aria-label="Rasta Beach case study" class="pi rv static" href="work/rasta-beach.html">
+<span class="n">五</span>
+<div class="logo" style="width:96px;height:54px"><img src="logos/rasta-beach.png?v=3" alt="Rasta Beach logo" loading="lazy"></div>
+<div class="t" data-i="0179075f">Rasta Beach</div><div class="s" data-i="f4720f3a">Lifestyle brand</div>
+</a>
+<a aria-label="Bond Flow case study" class="pi rv d1 static" href="work/bond-flow.html">
+<span class="n">六</span>
+<div class="logo"><img src="logos/bondflow.png?v=1" alt="Bond Flow logo" loading="lazy"></div>
+<div class="t" data-i="1c79eca5">Bond Flow</div><div class="s" data-i="1f5fcd00">A.I. workflow</div>
+</a>
+<a aria-label="FanTank case study" class="pi rv d2 static" href="work/fantank.html">
+<span class="n">七</span>
+<div class="logo"><img src="logos/fantank.png?v=3" alt="FanTank logo" loading="lazy"></div>
+<div class="t" data-i="5049a1c2">FanTank</div><div class="s" data-i="236ab9d1">Fan engagement</div>
+</a>
+<a aria-label="Artistry Bracelets case study" class="pi rv d3 static" href="work/artistry-bracelets.html">
+<span class="n">八</span>
+<div class="logo"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 48 48"><circle cx="24" cy="24" r="14"></circle><circle class="acc" cx="24" cy="10" r="2.6"></circle><circle class="acc" cx="38" cy="24" r="2.6"></circle><circle class="acc" cx="24" cy="38" r="2.6"></circle><circle class="acc" cx="10" cy="24" r="2.6"></circle></svg></div>
+<div class="t" data-i="84ffc94d">Artistry Bracelets</div><div class="s" data-i="318ad9da">Handcrafted bracelets</div>
+</a>
+</div>
+<div class="head rv" style="margin:120px 0 56px">
+<div class="eyebrow" data-i="05811403">Platform services <span class="jp">技術</span></div>
+<h2 class="big" data-i="3db5996d">Technology <em>services.</em></h2>
+<p class="lede" data-i="70f7686b">Purpose-built systems behind our artist, venue and brand platforms.</p>
+</div>
+<div class="pf pf3">
+<div aria-label="SplitSheet Technology: tap to learn more" aria-pressed="false" class="pi rv" role="button" tabindex="0">
+<div class="pi-in">
+<div class="face front">
+<span class="n">一</span>
+<div class="logo"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 48 48"><rect height="38" rx="6" width="30" x="9" y="5"></rect><path d="M16 17h16M16 25h10"></path><path class="acc" d="M16 33h6"></path><path class="acc" d="M30 31v6M34 31v6"></path></svg></div>
+<div class="t" data-i="13c91bdd">SplitSheet Technology</div><div class="s" data-i="789b22e2">Song ownership &amp; payouts</div>
+</div>
+<div class="face back">
+<div>
+<div class="hint" data-i="789b22e2" style="margin-bottom:14px">Song ownership &amp; payouts</div>
+<div class="bt" data-i="13c91bdd">SplitSheet Technology</div>
+<p class="bd" data-i="1ec1adef">Digital split sheets for every song. The originator assigns each contributor’s share, everyone signs in the app, and every payout is shown in full.</p>
+</div>
+<div class="back-hint" data-i="f407e702">Tap to flip back</div>
+</div>
+</div>
+</div>
+<div aria-label="BrandLink: tap to learn more" aria-pressed="false" class="pi rv d1" role="button" tabindex="0">
+<div class="pi-in">
+<div class="face front">
+<span class="n">二</span>
+<div class="logo"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 48 48"><rect height="16" rx="8" width="20" x="5" y="16"></rect><rect class="acc" height="16" rx="8" width="20" x="23" y="16"></rect></svg></div>
+<div class="t" data-i="f0918655">BrandLink</div><div class="s" data-i="35742ff5">Brand matching</div>
+</div>
+<div class="face back">
+<div>
+<div class="hint" data-i="35742ff5" style="margin-bottom:14px">Brand matching</div>
+<div class="bt" data-i="f0918655">BrandLink</div>
+<p class="bd" data-i="2fc84092">Matches brands with emerging artists and venues, so a campaign can be planned like a tour and reach a specific crowd through live music.</p>
+</div>
+<div class="back-hint" data-i="f407e702">Tap to flip back</div>
+</div>
+</div>
+</div>
+<div aria-label="Artist Critical Path Technology: tap to learn more" aria-pressed="false" class="pi rv d2" role="button" tabindex="0">
+<div class="pi-in">
+<div class="face front">
+<span class="n">三</span>
+<div class="logo"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewbox="0 0 48 48"><path d="M6 38c8 0 8-10 14-10s6-12 12-12 5-6 10-6"></path><circle class="acc" cx="6" cy="38" r="2.6"></circle><circle cx="20" cy="28" r="2.6"></circle><circle cx="32" cy="16" r="2.6"></circle><circle class="acc" cx="42" cy="10" r="2.6"></circle></svg></div>
+<div class="t" data-i="5717c2da">Artist Critical Path Technology</div><div class="s" data-i="bfb00a1d">Career roadmap</div>
+</div>
+<div class="face back">
+<div>
+<div class="hint" data-i="bfb00a1d" style="margin-bottom:14px">Career roadmap</div>
+<div class="bt" data-i="5717c2da">Artist Critical Path Technology</div>
+<p class="bd" data-i="7f98caf9">A guided roadmap for each artist’s career: the milestones that take an emerging performer from the first gigs to a sustainable living.</p>
+</div>
+<div class="back-hint" data-i="f407e702">Tap to flip back</div>
+</div>
+</div>
+</div>
+<div aria-label="EyeQ Technology: tap to learn more" aria-pressed="false" class="pi rv d3" role="button" tabindex="0">
+<div class="pi-in">
+<div class="face front">
+<span class="n">四</span>
+<div class="logo"><img src="logos/eyeq.png?v=3" alt="EyeQ logo" loading="lazy"></div>
+<div class="t" data-i="336ebfa9">EyeQ Technology</div><div class="s" data-i="0ad4740a">Check-in technology</div>
+</div>
+<div class="face back">
+<div>
+<div class="hint" data-i="0ad4740a" style="margin-bottom:14px">Check-in technology</div>
+<div class="bt" data-i="336ebfa9">EyeQ Technology</div>
+<p class="bd" data-i="df62f0e6">Check-in technology that verifies attendance at live events by QR code or location and rewards participation.</p>
+</div>
+<div class="back-hint" data-i="f407e702">Tap to flip back</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+<div class="wrap phil">
+<div class="card venn-card rv">
+<svg aria-label="Ikigai diagram: four overlapping circles of passion, mission, vocation, and technology and A.I." role="img" viewbox="0 0 480 480">
+<defs>
+<radialgradient cx="50%" cy="50%" id="g1" r="50%"><stop offset="0%" stop-color="#D6402B" stop-opacity=".22"></stop><stop offset="100%" stop-color="#D6402B" stop-opacity=".04"></stop></radialgradient>
+</defs>
+<circle cx="240" cy="170" fill="url(#g1)" r="112" stroke="#F2EDE0" stroke-opacity=".55" stroke-width="1.2"></circle>
+<circle cx="170" cy="240" fill="url(#g1)" r="112" stroke="#F2EDE0" stroke-opacity=".55" stroke-width="1.2"></circle>
+<circle cx="310" cy="240" fill="url(#g1)" r="112" stroke="#F2EDE0" stroke-opacity=".55" stroke-width="1.2"></circle>
+<circle cx="240" cy="310" fill="url(#g1)" r="112" stroke="#D6402B" stroke-opacity=".85" stroke-width="1.6"></circle>
+<text data-i="5697cf65" fill="#F2EDE0" font-family="Inter,sans-serif" font-size="11" font-weight="600" letter-spacing="2" text-anchor="middle" x="240" y="104">PASSION</text>
+<text fill="#8A8577" font-family="Shippori Mincho,serif" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" x="240" y="120">情熱</text>
+<text data-i="a46075d7" fill="#F2EDE0" font-family="Inter,sans-serif" font-size="11" font-weight="600" letter-spacing="2" text-anchor="middle" x="112" y="238">MISSION</text>
+<text fill="#8A8577" font-family="Shippori Mincho,serif" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" x="112" y="254">使命</text>
+<text data-i="f780fdfa" fill="#F2EDE0" font-family="Inter,sans-serif" font-size="11" font-weight="600" letter-spacing="2" text-anchor="middle" x="368" y="238">VOCATION</text>
+<text fill="#8A8577" font-family="Shippori Mincho,serif" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" x="368" y="254">天職</text>
+<text data-i="4c16732d" fill="#EE6A4C" font-family="Inter,sans-serif" font-size="11" font-weight="600" letter-spacing="2" text-anchor="middle" x="240" y="372">TECHNOLOGY &amp; A.I.</text>
+<text fill="#8A8577" font-family="Shippori Mincho,serif" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" x="240" y="388">技術 · 人工知能</text>
+<circle cx="240" cy="240" fill="#D6402B" r="34"></circle>
+<text fill="#fff" font-family="Shippori Mincho,serif" font-size="24" text-anchor="middle" x="240" y="249">生</text>
+</svg>
+</div>
+<div class="rv d2">
+<div class="eyebrow" data-i="170ca243">Our philosophy <span class="jp">哲学</span></div>
+<h2 class="big" data-i="a396bbd2">Where purpose<br/>meets <em>precision.</em></h2>
+<p class="lede" data-i="9d0c1689">Ikigai — the Japanese idea of a reason for being — lives where what you love, what you excel at, what the world needs, and the technology that makes it scale. We bring that same clarity to every technology engagement.</p>
+<blockquote class="quote" data-i="527151fd">We don't build products.<br/>We build the infrastructure for what you were meant to become.</blockquote>
+</div>
+</div>
+</section>
+<!-- PATH -->
+<section id="approach" style="padding-top:40px">
+<div class="wrap">
+<div class="head rv">
+<div class="eyebrow" data-i="3f5eb6d9">How we work <span class="jp">道</span></div>
+<h2 class="big" data-i="c839556e">A disciplined <em>path</em> from idea to platform.</h2>
+</div>
+<div class="path">
+<div class="card step rv"><div class="num">一</div><h4 data-i="45c5f621">Discovery &amp; Strategy</h4><p data-i="3aa648eb">We immerse ourselves in your business, goals and constraints to define a roadmap built on clarity.</p><div class="k">発見</div></div>
+<div class="card step rv d1"><div class="num">二</div><h4 data-i="56889a6b">Architecture &amp; Design</h4><p data-i="679c05f5">Every system is designed before it is built — scalable, refined, and solving the right problem.</p><div class="k">設計</div></div>
+<div class="card step rv d2"><div class="num">三</div><h4 data-i="4cc79962">Build &amp; Iterate</h4><p data-i="c5e7de49">Agile delivery with relentless quality. We ship fast, learn faster, and refine until excellence is the floor.</p><div class="k">構築</div></div>
+<div class="card step dark rv d3"><div class="num" style="color:#EE6A4C">四</div><h4 data-i="b986e8ad">Launch &amp; Scale</h4><p data-i="6bc48ff1">Deployment is the beginning. We monitor, optimize and evolve as your ambitions grow.</p><div class="k" style="color:rgba(244,240,230,.5)">成長</div></div>
+</div>
+</div>
+</section>
+<!-- MANAGEMENT -->
+<section id="management">
+<div class="wrap">
+<div class="head rv">
+<div class="eyebrow" data-i="47d54a14">Management <span class="jp">経営</span></div>
+<h2 class="big" data-i="c6351492">Led with <em>experience.</em></h2>
+</div>
+<div class="mgmt">
+<div class="card portrait rv">
+<img alt="Michael E. Mathews, Founder &amp; CEO of Ikigai Technologies" src="img/founder.jpg?v=1"/>
+<div class="cap" data-i="b82e2ee9"><b>Michael E. Mathews</b><span>Founder &amp; CEO</span></div>
+</div>
+<div class="card bio rv d1">
+<p data-i="341eadbd">Michael is a senior executive with leadership roles across <b>institutional finance, industrial markets, and emerging technology</b>. Known for building high-performing operations and navigating complex risk, he brings analytical precision and executive experience to every engagement.</p>
+<p data-i="e2e75340">Over a <b>25-year career as a senior analyst</b> across insurance, banking, construction, and Steel OEM, Michael built deep expertise in portfolio management, credit risk, financial modeling, and large-scale program oversight. He has managed portfolios exceeding <b>$365 million</b>, delivering growth, risk discipline, and lasting institutional relationships worldwide.</p>
+<p data-i="5cb9f3b4">More recently, Michael has turned to <b>product design and A.I. workflow architecture</b> — engineering intelligent systems that automate complex processes, accelerate decisions, and scale with ambition across diverse industries of arts &amp; entertainment, banking, insurance, fashion, and more.</p>
+</div>
+</div>
+<div class="head rv" style="margin:96px 0 36px">
+<div class="eyebrow" data-i="d607757d">The team <span class="jp">職人</span></div>
+<h2 class="big" data-i="69c95767">Built by <em>specialists.</em></h2>
+<p class="lede" data-i="bae8cad3">Ikigai is staffed with seasoned programmers, UX/UI designers, and A.I. workflow engineers — each a craftsperson, together a complete capability.</p>
+</div>
+<div class="team">
+<div class="card rv">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"></path></svg></div>
+<h4 data-i="1f7885fd">Seasoned Programmers</h4>
+<p data-i="b73220b0">Full-stack engineers across mobile, backend and cloud — shipping performant, production-grade code on every engagement.</p>
+</div>
+<div class="card rv d1">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="13" rx="2.5" width="18" x="3" y="4"></rect><path d="M8 21h8M12 17v4M7.5 9h6M7.5 12.5h9"></path></svg></div>
+<h4 data-i="9d9621f2">UX / UI Designers</h4>
+<p data-i="a01f7688">Interface designers who balance visual refinement with functional precision — experiences as intuitive as they are distinctive.</p>
+</div>
+<div class="card rv d2">
+<div class="ico"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="12" r="2.5"></circle><circle cx="4.5" cy="6" r="1.8"></circle><circle cx="19.5" cy="6" r="1.8"></circle><circle cx="4.5" cy="18" r="1.8"></circle><circle cx="19.5" cy="18" r="1.8"></circle><path d="M6 7l4.4 3.4M18 7l-4.4 3.4M6 17l4.4-3.4M18 17l-4.4-3.4"></path></svg></div>
+<h4 data-i="8599dc72">A.I. Workflow Engineers</h4>
+<p data-i="c2180d6d">Specialists in intelligent automation, LLM integration and process orchestration — architecting how modern organizations operate.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TESTIMONIAL -->
+<section class="testi">
+<div class="wrap rv">
+<span class="q">“</span>
+<blockquote data-i="90cc4532">Ikigai didn't just build our platform — they transformed how we think about technology entirely.</blockquote>
+<cite data-i="04ce06ea">Client partner · Miami, Florida</cite>
+</div>
+</section>
+<!-- CTA -->
+<section id="contact" style="padding-top:0">
+<div class="wrap">
+<div class="cta rv">
+<h2 data-i="ab358b78">Ready to build<br/>something <em>remarkable?</em></h2>
+<p data-i="7c83a4b5">Let's discuss your vision and chart the path forward.</p>
+<div class="btns">
+<a class="btn solid" data-begin="" data-i="b31c283b" href="#begin">Begin the conversation</a>
+<a class="btn ghost" data-i="e14a6768" href="#work">View our work</a>
+</div>
+<div class="mail"><a href="mailto:contact@ikigai.com">contact@ikigai.com</a></div>
+<div class="offices"><span class="olabel">Offices</span><span class="chip"><svg aria-hidden="true" class="flag" viewbox="0 0 28 20"><rect fill="#fff" height="20" width="28"></rect><g fill="#B22234"><rect height="1.54" width="28" y="0"></rect><rect height="1.54" width="28" y="3.08"></rect><rect height="1.54" width="28" y="6.15"></rect><rect height="1.54" width="28" y="9.23"></rect><rect height="1.54" width="28" y="12.3"></rect><rect height="1.54" width="28" y="15.4"></rect><rect height="1.54" width="28" y="18.46"></rect></g><rect fill="#3C3B6E" height="10.8" width="12"></rect></svg><span>Miami, Florida, USA</span></span><span class="chip"><svg aria-hidden="true" class="flag" viewbox="0 0 28 20"><rect fill="#009C3B" height="20" width="28"></rect><path d="M14 2.2 25.2 10 14 17.8 2.8 10Z" fill="#FFDF00"></path><circle cx="14" cy="10" fill="#002776" r="4.1"></circle></svg><span>Salvador, Brazil</span></span></div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="ft">
+<div class="about">
+<a class="brand" href="index.html">
+<svg class="mark" fill="none" height="22" viewbox="0 0 60 60" width="22"><circle cx="30" cy="18" r="12" stroke="#F2EDE0" stroke-width="2.4"></circle><circle cx="18" cy="30" r="12" stroke="#F2EDE0" stroke-width="2.4"></circle><circle cx="42" cy="30" r="12" stroke="#F2EDE0" stroke-width="2.4"></circle><circle cx="30" cy="42" r="12" stroke="#2FD4C8" stroke-width="2.4"></circle><circle cx="30" cy="30" fill="#E04A33" r="4"></circle></svg>
+          Ikigai Technologies <small style="font-family:var(--jp);font-weight:400;color:var(--ink-3);font-size:12px">生き甲斐</small>
+</a>
+<p data-i="9b7acf9d">A.I. workflow architecture and mobile platform development. Where technology meets purpose.</p>
+<div aria-label="Social media" class="social"><a aria-label="Pinterest" href="#" rel="noopener" target="_blank" title="Pinterest"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017 0z"></path></svg></a><a aria-label="LinkedIn" href="#" rel="noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path></svg></a><a aria-label="Instagram" href="#" rel="noopener" target="_blank" title="Instagram"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg></a><a aria-label="Facebook" href="#" rel="noopener" target="_blank" title="Facebook"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"></path></svg></a><a aria-label="X" href="#" rel="noopener" target="_blank" title="X"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a></div>
+</div>
+<div>
+<h5 data-i="1819001b">Explore</h5>
+<ul><li><a data-i="992a0f05" href="index.html#services">Services</a></li><li><a data-i="0f926353" href="index.html#work">Work</a></li><li><a data-i="e5348e0c" href="index.html#philosophy">Philosophy</a></li><li><a data-i="40a68b5d" href="index.html#approach">Approach</a></li></ul>
+</div>
+<div>
+<h5 data-i="1c76cbfe">Company</h5>
+<ul><li><a data-i="8f7f4c1c" href="about.html">About</a></li><li><a data-i="fe4dbcab" href="about.html#story">Management</a></li><li><a data-i="ac848fa2" href="about.html#team">Team</a></li><li><a data-i="bbaff128" href="index.html#contact">Contact</a></li></ul>
+</div>
+<div>
+<h5 data-i="a10a9bcd">Legal</h5>
+<ul><li><a data-i="fa2ead69" href="privacy.html">Privacy Policy</a></li><li><a data-i="af2f738c" href="terms.html">Terms &amp; Conditions</a></li><li><a data-i="26b3bb7b" href="cookies.html">Cookie Policy</a></li><li><a data-i="e0e4fc62" href="accessibility.html">Accessibility</a></li></ul>
+</div>
+</div>
+<div class="ft-bottom">
+<span>© 2026 Ikigai Technologies LLC. All rights reserved.</span>
+<span class="offices"><span class="olabel">Offices</span><span class="chip"><svg aria-hidden="true" class="flag" viewbox="0 0 28 20"><rect fill="#fff" height="20" width="28"></rect><g fill="#B22234"><rect height="1.54" width="28" y="0"></rect><rect height="1.54" width="28" y="3.08"></rect><rect height="1.54" width="28" y="6.15"></rect><rect height="1.54" width="28" y="9.23"></rect><rect height="1.54" width="28" y="12.3"></rect><rect height="1.54" width="28" y="15.4"></rect><rect height="1.54" width="28" y="18.46"></rect></g><rect fill="#3C3B6E" height="10.8" width="12"></rect></svg><span>Miami, Florida, USA</span></span><span class="chip"><svg aria-hidden="true" class="flag" viewbox="0 0 28 20"><rect fill="#009C3B" height="20" width="28"></rect><path d="M14 2.2 25.2 10 14 17.8 2.8 10Z" fill="#FFDF00"></path><circle cx="14" cy="10" fill="#002776" r="4.1"></circle></svg><span>Salvador, Brazil</span></span></span><span><a href="mailto:contact@ikigai.com">contact@ikigai.com</a></span>
+</div>
+</div>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.pi:not(.static)').forEach(card=>{
+  const flip=()=>{
+    const on=!card.classList.contains('flipped');
+    document.querySelectorAll('.pi.flipped').forEach(c=>{c.classList.remove('flipped');c.setAttribute('aria-pressed','false')});
+    if(on){card.classList.add('flipped');card.setAttribute('aria-pressed','true')}
+  };
+  card.addEventListener('click',flip);
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+});
+</script>
+<style>
+.qm{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.qm.open{display:flex}
+.qm-bg{position:absolute;inset:0;background:rgba(6,5,5,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.qm-box{position:relative;width:100%;max-width:640px;height:min(90vh,740px);overflow:hidden;display:flex;flex-direction:column;border-radius:32px;background:rgba(24,22,20,.92);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 120px -20px rgba(0,0,0,.8);color:#F2EDE0;padding:34px 36px 0}
+#qm-form{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-bottom:30px}
+#qm-form section{flex:none;padding:0}
+.qm-done{overflow:auto;padding-bottom:30px}
+.qm-x{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#F2EDE0;font-size:20px;line-height:1;cursor:pointer}
+.qm-x:hover{background:rgba(255,255,255,.12)}
+.qm-top{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding-right:48px}
+.qm-top .kj{font-family:'Shippori Mincho',serif;color:#E04A33;font-size:15px}
+.qm-top .st{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A69F90}
+.qm-bar{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin-bottom:26px;overflow:hidden}
+.qm-bar i{display:block;height:100%;width:0;background:#E04A33;border-radius:3px;transition:width .35s}
+.qm h3{font-size:clamp(24px,4vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.15;margin:0 0 8px}
+.qm .hint{color:#A69F90;font-size:15px;margin:0 0 22px}
+.qm-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qm-opt{position:relative}
+.qm-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.qm-opt span{display:flex;align-items:center;min-height:56px;padding:12px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:15px;line-height:1.3;transition:background .2s,border-color .2s}
+.qm-opt input:checked + span{border-color:#E04A33;background:rgba(224,74,51,.14)}
+.qm-opt input:focus-visible + span{outline:2px solid #F2EDE0;outline-offset:2px}
+.qm-f{display:grid;gap:14px}
+.qm-group{display:grid;gap:10px}
+.qm-grouplabel{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A69F90}
+.qm-f label{display:grid;gap:6px;font-size:13px;color:#A69F90;letter-spacing:.04em}
+.textarea-wrapper{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.05);overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
+.textarea-wrapper:focus-within{border-color:#E04A33;box-shadow:0 0 0 1px #E04A33}
+.textarea-wrapper textarea,.textarea-wrapper input{width:100%;box-sizing:border-box;display:block;font:inherit;font-size:16px;color:#F2EDE0;background:transparent;border:none;outline:none;padding:14px 16px}
+.textarea-wrapper textarea{min-height:130px;resize:none}
+.qm-err{min-height:20px;margin:14px 0 0;font-size:14px;color:#F08A74}
+.qm-nav{display:flex;justify-content:space-between;gap:12px;margin-top:auto;position:sticky;bottom:0;padding:16px 0 30px;background:rgba(24,22,20,.98)}
+.qm-btn{font:inherit;font-size:15px;font-weight:500;padding:13px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#F2EDE0;cursor:pointer}
+.qm-btn.pri{background:#F2EDE0;color:#14110F;border-color:transparent}
+.qm-btn.pri:hover{background:#E04A33;color:#fff}
+.qm-btn[hidden]{display:none}
+.qm-done .sum{margin:18px 0;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.7;white-space:pre-wrap;color:#CFC8B8;max-height:220px;overflow:auto}
+.qm-done .row{display:flex;flex-wrap:wrap;gap:10px}
+.qm-done a.qm-btn{text-decoration:none;display:inline-block}
+@media(max-width:560px){.qm-box{padding:26px 20px 0;border-radius:26px}.qm-opts{grid-template-columns:1fr}.qm-f .qm-opts{grid-template-columns:repeat(2,minmax(0,1fr))}.qm-nav{padding:14px 0 22px}}
+@media(max-height:700px){.qm-box{height:min(94vh,700px)}#qm-form{overflow:auto}}
+body.qm-lock{overflow:hidden}
+</style>
+<div aria-hidden="true" aria-labelledby="qm-title" aria-modal="true" class="qm" id="qm" role="dialog">
+<div class="qm-bg" data-qm-close=""></div>
+<div class="qm-box">
+<button aria-label="Close" class="qm-x" data-qm-close="" type="button">×</button>
+<div class="qm-top"><span class="kj">対話</span><span class="st" id="qm-step"></span></div>
+<div aria-hidden="true" class="qm-bar"><i id="qm-prog"></i></div>
+<form id="qm-form" novalidate="">
+<section data-s="1">
+<h3 data-i="e9a6307d" id="qm-title">What would you like to build?</h3>
+<p class="hint" data-i="4da22ff5">Choose everything that applies.</p>
+<div class="qm-opts">
+<label class="qm-opt"><input name="interest" type="checkbox" value="A.I. workflow design"/><span>A.I. workflow design</span></label>
+<label class="qm-opt"><input name="interest" type="checkbox" value="Mobile application"/><span>Mobile application</span></label>
+<label class="qm-opt"><input name="interest" type="checkbox" value="Product and UX/UI design"/><span>Product and UX/UI design</span></label>
+<label class="qm-opt"><input name="interest" type="checkbox" value="IP licensing or partnership"/><span>IP licensing or partnership</span></label>
+<label class="qm-opt"><input name="interest" type="checkbox" value="Something else"/><span>Something else</span></label>
+</div>
+</section>
+<section data-s="2" hidden="">
+<h3 data-i="70913a73">Where are you today?</h3>
+<p class="hint" data-i="21f45ac1">Pick the closest fit.</p>
+<div class="qm-opts">
+<label class="qm-opt"><input name="stage" type="radio" value="An idea"/><span>An idea</span></label>
+<label class="qm-opt"><input name="stage" type="radio" value="Designs or a prototype"/><span>Designs or a prototype</span></label>
+<label class="qm-opt"><input name="stage" type="radio" value="A product in market"/><span>A product in market</span></label>
+<label class="qm-opt"><input name="stage" type="radio" value="Scaling an existing business"/><span>Scaling an existing business</span></label>
+</div>
+</section>
+<section data-s="3" hidden="">
+<h3 data-i="c9bc3cec">Timing and investment</h3>
+<p class="hint" data-i="9fea5b81">A rough range is enough. We will refine it together.</p>
+<div class="qm-f">
+<div class="qm-group">
+<div class="qm-grouplabel">Timeline</div>
+<div aria-label="Timeline" class="qm-opts" role="radiogroup">
+<label class="qm-opt"><input name="timeline" type="radio" value="Within 30 days"/><span>Within 30 days</span></label>
+<label class="qm-opt"><input name="timeline" type="radio" value="1 to 3 months"/><span>1 to 3 months</span></label>
+<label class="qm-opt"><input name="timeline" type="radio" value="3 to 6 months"/><span>3 to 6 months</span></label>
+<label class="qm-opt"><input name="timeline" type="radio" value="Just exploring"/><span>Just exploring</span></label>
+</div>
+</div>
+<div class="qm-group">
+<div class="qm-grouplabel">Budget</div>
+<div aria-label="Budget" class="qm-opts" role="radiogroup">
+<label class="qm-opt"><input name="budget" type="radio" value="Under $25K"/><span>Under $25K</span></label>
+<label class="qm-opt"><input name="budget" type="radio" value="$25K to $100K"/><span>$25K to $100K</span></label>
+<label class="qm-opt"><input name="budget" type="radio" value="$100K to $250K"/><span>$100K to $250K</span></label>
+<label class="qm-opt"><input name="budget" type="radio" value="$250K or more"/><span>$250K or more</span></label>
+</div>
+</div>
+</div>
+</section>
+<section data-s="4" hidden="">
+<h3 data-i="b84b6424">Tell us about your vision</h3>
+<p class="hint" data-i="a9d0a343">What are you trying to achieve, and what has stood in the way?</p>
+<div class="qm-f"><label for="qm-msg"><span>Your vision</span><div class="textarea-wrapper"><textarea id="qm-msg" maxlength="2000" name="message"></textarea></div></label></div>
+</section>
+<section data-s="5" hidden="">
+<h3 data-i="ba84b6b9">How do we reach you?</h3>
+<p class="hint" data-i="35ef4c33">Michael's team replies within two business days.</p>
+<div class="qm-f">
+<label for="qm-name"><span>Full name</span><div class="textarea-wrapper"><input autocomplete="name" id="qm-name" maxlength="120" name="name" spellcheck="false" type="text"/></div></label>
+<label for="qm-email"><span>Email</span><div class="textarea-wrapper"><input autocomplete="email" id="qm-email" maxlength="160" name="email" spellcheck="false" type="email"/></div></label>
+<label for="qm-phone"><span>Phone</span><div class="textarea-wrapper"><input autocomplete="tel" id="qm-phone" inputmode="tel" maxlength="40" name="phone" spellcheck="false" type="tel"/></div></label>
+<label for="qm-co"><span>Company (optional)</span><div class="textarea-wrapper"><input autocomplete="organization" id="qm-co" maxlength="160" name="company" spellcheck="false" type="text"/></div></label>
+</div>
+</section>
+<p class="qm-err" id="qm-err" role="alert"></p>
+<div class="qm-nav">
+<button class="qm-btn" data-i="0557fa92" hidden="" id="qm-back" type="button">Back</button>
+<button class="qm-btn pri" data-i="a0bfb8e5" id="qm-next" style="margin-left:auto" type="submit">Continue</button>
+</div>
+</form>
+<div class="qm-done" hidden="" id="qm-done">
+<h3 data-i="2d439011" id="qm-donetitle">Thank you.</h3>
+<p class="hint" id="qm-donemsg"></p>
+<div class="sum" id="qm-sum"></div>
+<div class="row">
+<a class="qm-btn pri" data-i="7a2b1374" href="mailto:contact@ikigai.com" id="qm-mail">Send by email</a>
+<button class="qm-btn" data-i="d6ecb6c3" id="qm-copy" type="button">Copy summary</button>
+<button class="qm-btn" data-i="d3d2e617" data-qm-close="" type="button">Close</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  function tr(x){return (window.__tr||function(y){return y})(x)}
+  var qm=document.getElementById('qm'),form=document.getElementById('qm-form'),steps=[].slice.call(form.querySelectorAll('section')),
+      cur=0,last=null,prev=null,done=document.getElementById('qm-done'),err=document.getElementById('qm-err'),
+      next=document.getElementById('qm-next'),back=document.getElementById('qm-back');
+  function show(i){
+    cur=i;steps.forEach(function(s,k){s.hidden=k!==i});
+    document.getElementById('qm-step').textContent=tr('Step {a} of {b}').replace('{a}',i+1).replace('{b}',steps.length);
+    document.getElementById('qm-prog').style.width=((i+1)/steps.length*100)+'%';
+    back.hidden=i===0;next.textContent=i===steps.length-1?tr('Send'):tr('Continue');err.textContent='';
+    var f=steps[i].querySelector('input,textarea');if(f&&i>=3)setTimeout(function(){f.focus()},50);
+  }
+  function vals(n){return [].slice.call(form.querySelectorAll('[name="'+n+'"]:checked')).map(function(e){return e.value})}
+  function check(){
+    if(cur===0&&!vals('interest').length)return tr('Choose at least one option.');
+    if(cur===1&&!vals('stage').length)return tr('Choose where you are today.');
+    if(cur===2&&(!vals('timeline').length||!vals('budget').length))return tr('Choose a timeline and a budget range.');
+    if(cur===3&&form.message.value.trim().length<10)return tr('Add a few words about your vision.');
+    if(cur===4){
+      if(form.name.value.trim().length<2)return tr('Enter your name.');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim()))return tr('Enter a valid email address.');
+      if(form.phone.value.replace(/\D/g,'').length<7)return tr('Enter a valid phone number.');
+    }
+    return '';
+  }
+  function open(){
+    prev=document.activeElement;qm.classList.add('open');qm.setAttribute('aria-hidden','false');document.body.classList.add('qm-lock');
+    form.hidden=false;done.hidden=true;show(0);
+    setTimeout(function(){var f=steps[0].querySelector('input');if(f)f.focus()},50);
+  }
+  function close(){
+    qm.classList.remove('open');qm.setAttribute('aria-hidden','true');document.body.classList.remove('qm-lock');
+    if(location.hash==='#begin')history.replaceState(null,'',location.pathname+location.search);
+    if(prev&&prev.focus)prev.focus();
+  }
+  function summary(){
+    return ['Interested in: '+vals('interest').join(', '),'Stage: '+vals('stage').join(''),'Timeline: '+vals('timeline').join(''),'Budget: '+vals('budget').join(''),
+      '','Vision:',form.message.value.trim(),'','Name: '+form.name.value.trim(),'Email: '+form.email.value.trim(),'Phone: '+form.phone.value.trim(),
+      'Company: '+(form.company.value.trim()||'n/a')].join('\n');
+  }
+  async function send(){
+    var text=summary(),saved=false;
+    document.getElementById('qm-sum').textContent=text;
+    document.getElementById('qm-donetitle').textContent=tr('Thank you. We have received your message.');
+    document.getElementById('qm-donemsg').textContent=tr('We will contact you shortly. To make sure it reaches us right away, send a copy by email to contact@ikigai.com.');
+    document.getElementById('qm-mail').href='mailto:contact@ikigai.com?subject='+encodeURIComponent('New inquiry from '+form.name.value.trim())+'&body='+encodeURIComponent(text);
+    form.hidden=true;done.hidden=false;
+    document.getElementById('qm-prog').style.width='100%';document.getElementById('qm-step').textContent=tr('Complete');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var m=check();if(m){err.textContent=m;return}
+    if(cur<steps.length-1)show(cur+1);else{next.disabled=true;send().then(function(){next.disabled=false})}
+  });
+  back.addEventListener('click',function(){if(cur>0)show(cur-1)});
+  document.getElementById('qm-copy').addEventListener('click',function(){
+    var b=this,t=document.getElementById('qm-sum').textContent;
+    function ok(){b.textContent=tr('Copied');setTimeout(function(){b.textContent=tr('Copy summary')},1800)}
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('qm-sum'));var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,sel);else sel();
+  });
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('[data-begin]');
+    if(t){e.preventDefault();open();return}
+    if(e.target.closest&&e.target.closest('[data-qm-close]'))close();
+  });
+  document.addEventListener('keydown',function(e){
+    if(!qm.classList.contains('open'))return;
+    if(e.key==='Escape'){close();return}
+    if(e.key==='Tab'){
+      var f=[].slice.call(qm.querySelectorAll('button,input,textarea,a[href]')).filter(function(x){return x.offsetParent!==null&&!x.disabled});
+      if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+    }
+  });
+  document.addEventListener('langchange',function(){if(qm.classList.contains('open')&&!form.hidden)show(cur)});
+  if(location.hash==='#begin')open();
+  window.addEventListener('hashchange',function(){if(location.hash==='#begin')open()});
+})();
+</script>
+
+<script>
+(function(){
+  var T={"pt": {"992a0f05": "Serviços", "0f926353": "Projetos", "e5348e0c": "Filosofia", "fe4dbcab": "Gestão", "8f7f4c1c": "Sobre", "7373ef46": "Fale conosco", "1819001b": "Explorar", "1c76cbfe": "Empresa", "40a68b5d": "Abordagem", "ac848fa2": "Equipe", "bbaff128": "Contato", "fa2ead69": "Política de Privacidade", "af2f738c": "Termos e Condições", "26b3bb7b": "Política de Cookies", "e0e4fc62": "Acessibilidade", "5cacd83a": "© 2026 Ikigai Technologies LLC. Todos os direitos reservados.", "9b7acf9d": "Arquitetura de fluxos de trabalho com I.A. e desenvolvimento de plataformas móveis. Onde a tecnologia encontra propósito.", "3cf951d1": "Onde a tecnologia<br/>encontra <em>propósito.<\/em>", "1a724fb5": "Projetamos sistemas de fluxo de trabalho com I.A. e construímos as plataformas móveis nas quais empresas ambiciosas crescem.", "b46c9073": "Conheça os serviços", "da394cea": "Veja nossos projetos", "6070f604": "Escritórios", "6a3961ae": "Miami, Flórida, EUA", "5c67b93f": "Salvador, Brasil", "95eb7466": "Miami, Flórida · Desde 2026", "8b70db36": "O que fazemos <span class=\"jp\">事業<\/span>", "35f98c3c": "Duas disciplinas. <em>Um<\/em> padrão de excelência.", "e805fdb0": "知能 · INTELIGÊNCIA", "91c9d791": "Arquitetura de Fluxos de Trabalho com I.A.", "7dd1d42d": "Projetamos sistemas de automação inteligente que eliminam gargalos, aceleram decisões e escalam com a sua ambição — do desenho de pipelines de LLM à integração em toda a empresa.", "c70995fe": "Pipelines de LLM sob medida", "d7ad1c5c": "Orquestração de processos", "5b3ac2e9": "Roteamento inteligente de dados", "5ea8b533": "Implantação de agentes de I.A.", "c50aeb4b": "Otimização de fluxos de trabalho", "cbb25807": "形 · FORMA", "f9b7aa4b": "Desenvolvimento de Apps e Plataformas Móveis", "0db47ad9": "Do conceito à App Store, construímos produtos que as pessoas amam e que os investidores notam — engenharia e design como um só.", "07c7eef9": "Multiplataforma", "3caa3de8": "APIs de backend", "b4e37084": "Sistemas de UI/UX", "56ab1668": "Busca com recuperação aumentada (RAG)", "c94e84e7": "Avaliação de modelos e salvaguardas", "fac4fc3f": "Integração de sistemas e APIs", "e14ae662": "Pipelines de dados e análises", "c409a00b": "Lançamento e suporte na App Store", "4c348b5e": "Infraestrutura em nuvem", "108bb172": "Marcas principais", "65d626fb": "Retenção de clientes", "68d85282": "Serviços centrais", "2d215ebf": "Escalabilidade", "8a4e0676": "Portfólio de clientes <span class=\"jp\">実績<\/span>", "584459e9": "Projetos <em>selecionados.<\/em>", "65ce4d95": "Oito marcas principais em eventos ao vivo, engajamento de fãs, mobile e fluxos de trabalho com I.A.", "318ad9da": "Pulseiras artesanais", "65ea13dc": "Pulseiras artesanais — peças para vestir que expressam estilo individual e arte.", "3e935b0d": "Tecnologia para eventos", "9d1dabe6": "Uma plataforma de operações para música ao vivo que conecta casas de show, artistas e fãs — reservas, descoberta de talentos e acertos de eventos em um só lugar.", "f407e702": "Toque para voltar", "7115c796": "Desenvolvimento de plataformas", "cabe4fa8": "Uma plataforma para artistas e casas de show que reúne streaming de música, pagamentos justos por divisão de pool e ferramentas para criadores.", "ffd9a02f": "Vestuário e acessórios sob medida", "7a76ed85": "Sapatos, cintos e bolsas sob medida — vestuário e acessórios feitos por encomenda, com experiência de e-commerce direta.", "105f5528": "Aplicativo móvel", "e106423f": "Um aplicativo móvel projetado e desenvolvido de ponta a ponta, do primeiro conceito à App Store.", "f4720f3a": "Marca de estilo de vida", "cbf9f4cd": "Uma marca de estilo de vida com identidade e presença digital criadas para a comunidade da cultura de praia.", "1f5fcd00": "Fluxo de trabalho com I.A.", "8c222c50": "Fluxo de trabalho com I.A. que automatiza a curadoria de prospects e o contato com corretores para equipes de seguro garantia e construção.", "236ab9d1": "Engajamento de fãs", "181e43b0": "Uma plataforma de engajamento de fãs que transforma o público em participantes ativos.", "05811403": "Serviços de plataforma <span class=\"jp\">技術<\/span>", "3db5996d": "Serviços de <em>tecnologia.<\/em>", "70f7686b": "Sistemas feitos sob medida por trás de nossas plataformas para artistas, casas de show e marcas.", "789b22e2": "Direitos e pagamentos de músicas", "1ec1adef": "Split sheets digitais para cada música. O criador atribui a parte de cada colaborador, todos assinam no app e cada pagamento é exibido por completo.", "35742ff5": "Conexão com marcas", "2fc84092": "Conecta marcas a artistas emergentes e casas de show, para planejar uma campanha como uma turnê e alcançar um público específico por meio da música ao vivo.", "bfb00a1d": "Roteiro de carreira", "7f98caf9": "Um roteiro guiado para a carreira de cada artista: os marcos que levam um artista emergente dos primeiros shows a uma vida sustentável.", "0ad4740a": "Tecnologia de check-in", "df62f0e6": "Tecnologia de check-in que verifica a presença em eventos ao vivo por QR code ou localização e recompensa a participação.", "170ca243": "Nossa filosofia <span class=\"jp\">哲学<\/span>", "a396bbd2": "Onde o propósito<br/>encontra <em>precisão.<\/em>", "9d0c1689": "Ikigai — a ideia japonesa de razão de ser — vive onde se encontram o que você ama, aquilo em que você é excelente, o que o mundo precisa e a tecnologia que permite escalar. Levamos essa mesma clareza a cada projeto de tecnologia.", "527151fd": "Não construímos produtos.<br/>Construímos a infraestrutura para aquilo em que você nasceu para se tornar.", "5697cf65": "PAIXÃO", "a46075d7": "MISSÃO", "f780fdfa": "VOCAÇÃO", "4c16732d": "TECNOLOGIA E I.A.", "3f5eb6d9": "Como trabalhamos <span class=\"jp\">道<\/span>", "c839556e": "Um <em>caminho<\/em> disciplinado da ideia à plataforma.", "45c5f621": "Descoberta e Estratégia", "3aa648eb": "Mergulhamos no seu negócio, nas suas metas e restrições para definir um roteiro construído com clareza.", "56889a6b": "Arquitetura e Design", "679c05f5": "Todo sistema é projetado antes de ser construído — escalável, refinado e resolvendo o problema certo.", "4cc79962": "Construir e Iterar", "c5e7de49": "Entrega ágil com qualidade implacável. Entregamos rápido, aprendemos mais rápido e refinamos até que a excelência seja o mínimo.", "b986e8ad": "Lançar e Escalar", "6bc48ff1": "A implantação é só o começo. Monitoramos, otimizamos e evoluímos conforme suas ambições crescem.", "47d54a14": "Gestão <span class=\"jp\">経営<\/span>", "c6351492": "Liderada com <em>experiência.<\/em>", "b82e2ee9": "<b>Michael E. Mathews<\/b><span>Fundador e CEO<\/span>", "341eadbd": "Michael é um executivo sênior com cargos de liderança em <b>finanças institucionais, mercados industriais e tecnologia emergente<\/b>. Conhecido por construir operações de alto desempenho e navegar riscos complexos, traz precisão analítica e experiência executiva a cada projeto.", "e2e75340": "Ao longo de uma <b>carreira de 25 anos como analista sênior<\/b> em seguros, bancário, construção e Steel OEM, Michael construiu profunda especialização em gestão de portfólio, risco de crédito, modelagem financeira e supervisão de programas de grande escala. Gerenciou portfólios acima de <b>US$ 365 milhões<\/b>, entregando crescimento, disciplina de risco e relacionamentos institucionais duradouros no mundo todo.", "5cb9f3b4": "Mais recentemente, Michael voltou-se para <b>design de produto e arquitetura de fluxos de trabalho com I.A.<\/b> — projetando sistemas inteligentes que automatizam processos complexos, aceleram decisões e escalam com ambição em diversos setores, como artes e entretenimento, bancário, seguros, moda e muito mais.", "4862750e": "Bacharelado em Administração de Empresas, Cum Laude · Virginia Union University", "9dc01448": "Disciplinas de pós-graduação · Finanças Internacionais · American University", "f425f712": "Disciplinas de pós-graduação · Arquitetura de Fluxos de Trabalho com I.A.", "422ebe6d": "Leia a história completa →", "4038d5a8": "Experiência", "e2b8278d": "30+ anos", "b4d063e7": "Portfólio gerenciado", "bb038cf7": "US$ 365 mi+", "eb47c658": "Setores", "128bbb3e": "Seguros · Construção · Bancário · Steel OEM · Artes e Entretenimento · Tecnologia e IA", "d607757d": "A equipe <span class=\"jp\">職人<\/span>", "69c95767": "Construída por <em>especialistas.<\/em>", "bae8cad3": "A Ikigai conta com programadores experientes, designers de UX/UI e engenheiros de fluxos de trabalho com I.A. — cada um um artesão, juntos uma capacidade completa.", "1f7885fd": "Programadores Experientes", "b73220b0": "Engenheiros full-stack em mobile, backend e nuvem — entregando código de alto desempenho e qualidade de produção em cada projeto.", "9d9621f2": "Designers de UX / UI", "a01f7688": "Designers de interface que equilibram refinamento visual e precisão funcional — experiências tão intuitivas quanto distintas.", "8599dc72": "Engenheiros de Fluxos de Trabalho com I.A.", "c2180d6d": "Especialistas em automação inteligente, integração de LLMs e orquestração de processos — projetando como as organizações modernas operam.", "90cc4532": "A Ikigai não apenas construiu nossa plataforma — transformou por completo a forma como pensamos sobre tecnologia.", "04ce06ea": "Parceiro cliente · Miami, Flórida", "ab358b78": "Pronto para construir<br/>algo <em>extraordinário?<\/em>", "7c83a4b5": "Vamos conversar sobre a sua visão e traçar o caminho a seguir.", "b31c283b": "Iniciar a conversa", "e14a6768": "Veja nossos projetos", "e9a6307d": "O que você gostaria de construir?", "4da22ff5": "Escolha tudo o que se aplica.", "b38a4f5f": "Design de fluxos de trabalho com I.A.", "401f0d2b": "Design de produto e UX/UI", "33d65615": "Licenciamento de PI ou parceria", "bf086eb4": "Outra coisa", "70913a73": "Onde você está hoje?", "21f45ac1": "Escolha a opção mais próxima.", "5f879a66": "Uma ideia", "0f32dda6": "Designs ou um protótipo", "79cf43c0": "Um produto no mercado", "89181876": "Escalando um negócio existente", "c9bc3cec": "Prazo e investimento", "9fea5b81": "Uma faixa aproximada basta. Vamos refinar juntos.", "c68e5cd2": "Em até 30 dias", "e6315618": "1 a 3 meses", "a2592a5f": "3 a 6 meses", "b40c44e3": "Apenas explorando", "54071b6b": "Menos de US$ 25 mil", "2f338735": "US$ 25 mil a US$ 100 mil", "c2e1bc13": "US$ 100 mil a US$ 250 mil", "8d50256d": "US$ 250 mil ou mais", "b84b6424": "Conte-nos sobre a sua visão", "a9d0a343": "O que você quer alcançar e o que tem atrapalhado?", "5f99801e": "Sua visão", "ba84b6b9": "Como podemos falar com você?", "35ef4c33": "A equipe de Michael responde em até dois dias úteis.", "f11b368c": "Nome completo", "bcc254b5": "Telefone", "ce8ae9da": "E-mail", "8a581d98": "Empresa (opcional)", "0557fa92": "Voltar", "a0bfb8e5": "Continuar", "2d439011": "Obrigado.", "7a2b1374": "Enviar por e-mail", "d6ecb6c3": "Copiar resumo", "d3d2e617": "Fechar", "21b6aa9a": "Sobre nós <span class=\"jp\">私たち<\/span>", "f5144ba6": "Experiência em que você pode <em>confiar.<\/em>", "6e75e6f4": "Três décadas em finanças e risco. Agora construindo os sistemas inteligentes e as plataformas em que as empresas modernas operam.", "378ca739": "Nossa história", "e79c6603": "Conheça a equipe", "de7a22a0": "Formação", "a4bbe2f7": "Bacharelado em Administração de Empresas, Cum Laude", "5af9abfe": "Disciplinas de pós-graduação", "590667ca": "Finanças Internacionais · Arquitetura de Fluxos de Trabalho com I.A.", "f107f5a9": "Certificação", "f067fd4c": "O que nos guia <span class=\"jp\">指針<\/span>", "334ffb32": "Três princípios. <em>Todo<\/em> projeto.", "261addf7": "Propósito", "03f9f270": "Todo sistema começa com uma razão de ser. Começamos pelo porquê de uma plataforma existir e então construímos em direção a isso.", "be5edab5": "Precisão", "8b3fc25d": "Rigor de três décadas gerenciando risco — aplicado à arquitetura, às interfaces e à automação.", "d64fc815": "Ofício", "e5067f26": "Especialistas que cuidam de cada detalhe, porque são os detalhes que usuários — e investidores — sentem."}, "es": {"992a0f05": "Servicios", "0f926353": "Proyectos", "e5348e0c": "Filosofía", "fe4dbcab": "Dirección", "8f7f4c1c": "Nosotros", "7373ef46": "Contáctanos", "1819001b": "Explorar", "1c76cbfe": "Empresa", "40a68b5d": "Enfoque", "ac848fa2": "Equipo", "bbaff128": "Contacto", "fa2ead69": "Política de Privacidad", "af2f738c": "Términos y Condiciones", "26b3bb7b": "Política de Cookies", "e0e4fc62": "Accesibilidad", "5cacd83a": "© 2026 Ikigai Technologies LLC. Todos los derechos reservados.", "9b7acf9d": "Arquitectura de flujos de trabajo con I.A. y desarrollo de plataformas móviles. Donde la tecnología encuentra propósito.", "3cf951d1": "Donde la tecnología<br/>encuentra <em>propósito.<\/em>", "1a724fb5": "Diseñamos sistemas de flujos de trabajo con I.A. y construimos las plataformas móviles en las que crecen las empresas ambiciosas.", "b46c9073": "Explora los servicios", "da394cea": "Ve nuestros proyectos", "6070f604": "Oficinas", "6a3961ae": "Miami, Florida, EE. UU.", "5c67b93f": "Salvador, Brasil", "95eb7466": "Miami, Florida · Desde 2026", "8b70db36": "Lo que hacemos <span class=\"jp\">事業<\/span>", "35f98c3c": "Dos disciplinas. <em>Un<\/em> estándar de excelencia.", "e805fdb0": "知能 · INTELIGENCIA", "91c9d791": "Arquitectura de Flujos de Trabajo con I.A.", "7dd1d42d": "Diseñamos sistemas de automatización inteligente que eliminan cuellos de botella, aceleran decisiones y escalan con tu ambición — desde el diseño de pipelines de LLM hasta la integración en toda la empresa.", "c70995fe": "Pipelines de LLM a medida", "d7ad1c5c": "Orquestación de procesos", "5b3ac2e9": "Enrutamiento inteligente de datos", "5ea8b533": "Despliegue de agentes de I.A.", "c50aeb4b": "Optimización de flujos de trabajo", "cbb25807": "形 · FORMA", "f9b7aa4b": "Desarrollo de Apps y Plataformas Móviles", "0db47ad9": "Del concepto a la App Store, construimos productos que la gente ama y que los inversores notan — ingeniería y diseño como uno solo.", "07c7eef9": "Multiplataforma", "3caa3de8": "APIs de backend", "b4e37084": "Sistemas de UI/UX", "56ab1668": "Búsqueda con recuperación aumentada (RAG)", "c94e84e7": "Evaluación de modelos y salvaguardas", "fac4fc3f": "Integración de sistemas y APIs", "e14ae662": "Pipelines de datos y analítica", "c409a00b": "Lanzamiento y soporte en la App Store", "4c348b5e": "Infraestructura en la nube", "108bb172": "Marcas principales", "65d626fb": "Retención de clientes", "68d85282": "Servicios centrales", "2d215ebf": "Escalabilidad", "8a4e0676": "Portafolio de clientes <span class=\"jp\">実績<\/span>", "584459e9": "Proyectos <em>seleccionados.<\/em>", "65ce4d95": "Ocho marcas principales en eventos en vivo, participación de fans, mobile y flujos de trabajo con I.A.", "318ad9da": "Pulseras artesanales", "65ea13dc": "Pulseras artesanales: piezas para vestir que expresan estilo individual y arte.", "3e935b0d": "Tecnología para eventos", "9d1dabe6": "Una plataforma de operaciones para música en vivo que conecta recintos, artistas y fans — reservas, búsqueda de talento y liquidaciones de eventos en un solo lugar.", "f407e702": "Toca para volver", "7115c796": "Desarrollo de plataformas", "cabe4fa8": "Una plataforma para artistas y recintos que reúne streaming de música, pagos justos por reparto de pool y herramientas para creadores.", "ffd9a02f": "Ropa y accesorios a medida", "7a76ed85": "Zapatos, cinturones y bolsos a medida — ropa y accesorios hechos por encargo, con una experiencia de comercio electrónico directa.", "105f5528": "Aplicación móvil", "e106423f": "Una aplicación móvil diseñada y desarrollada de principio a fin, desde el primer concepto hasta la App Store.", "f4720f3a": "Marca de estilo de vida", "cbf9f4cd": "Una marca de estilo de vida con identidad y presencia digital creadas para la comunidad de la cultura de playa.", "1f5fcd00": "Flujo de trabajo con I.A.", "8c222c50": "Flujo de trabajo con I.A. que automatiza la selección de prospectos y el contacto con corredores para equipos de fianzas y construcción.", "236ab9d1": "Participación de fans", "181e43b0": "Una plataforma de participación de fans que convierte a las audiencias en participantes activos.", "05811403": "Servicios de plataforma <span class=\"jp\">技術<\/span>", "3db5996d": "Servicios de <em>tecnología.<\/em>", "70f7686b": "Sistemas diseñados a medida detrás de nuestras plataformas para artistas, recintos y marcas.", "789b22e2": "Derechos y pagos de canciones", "1ec1adef": "Split sheets digitales para cada canción. El creador asigna la parte de cada colaborador, todos firman en la app y cada pago se muestra completo.", "35742ff5": "Conexión con marcas", "2fc84092": "Conecta marcas con artistas emergentes y recintos, para planificar una campaña como una gira y llegar a un público específico a través de la música en vivo.", "bfb00a1d": "Hoja de ruta profesional", "7f98caf9": "Una hoja de ruta guiada para la carrera de cada artista: los hitos que llevan a un artista emergente desde los primeros conciertos hasta una vida sostenible.", "0ad4740a": "Tecnología de check-in", "df62f0e6": "Tecnología de check-in que verifica la asistencia a eventos en vivo mediante código QR o ubicación y recompensa la participación.", "170ca243": "Nuestra filosofía <span class=\"jp\">哲学<\/span>", "a396bbd2": "Donde el propósito<br/>encuentra <em>precisión.<\/em>", "9d0c1689": "Ikigai — la idea japonesa de una razón de ser — vive donde se encuentran lo que amas, en lo que destacas, lo que el mundo necesita y la tecnología que permite escalar. Llevamos esa misma claridad a cada proyecto de tecnología.", "527151fd": "No construimos productos.<br/>Construimos la infraestructura de aquello en lo que estabas destinado a convertirte.", "5697cf65": "PASIÓN", "a46075d7": "MISIÓN", "f780fdfa": "VOCACIÓN", "4c16732d": "TECNOLOGÍA E I.A.", "3f5eb6d9": "Cómo trabajamos <span class=\"jp\">道<\/span>", "c839556e": "Un <em>camino<\/em> disciplinado de la idea a la plataforma.", "45c5f621": "Descubrimiento y Estrategia", "3aa648eb": "Nos sumergimos en tu negocio, tus metas y restricciones para definir una hoja de ruta construida con claridad.", "56889a6b": "Arquitectura y Diseño", "679c05f5": "Cada sistema se diseña antes de construirse — escalable, refinado y que resuelve el problema correcto.", "4cc79962": "Construir e Iterar", "c5e7de49": "Entrega ágil con calidad implacable. Entregamos rápido, aprendemos más rápido y refinamos hasta que la excelencia sea el piso.", "b986e8ad": "Lanzar y Escalar", "6bc48ff1": "El despliegue es solo el comienzo. Monitoreamos, optimizamos y evolucionamos a medida que crecen tus ambiciones.", "47d54a14": "Dirección <span class=\"jp\">経営<\/span>", "c6351492": "Liderada con <em>experiencia.<\/em>", "b82e2ee9": "<b>Michael E. Mathews<\/b><span>Fundador y CEO<\/span>", "341eadbd": "Michael es un ejecutivo sénior con cargos de liderazgo en <b>finanzas institucionales, mercados industriales y tecnología emergente<\/b>. Conocido por construir operaciones de alto rendimiento y navegar riesgos complejos, aporta precisión analítica y experiencia ejecutiva a cada proyecto.", "e2e75340": "A lo largo de una <b>carrera de 25 años como analista sénior<\/b> en seguros, banca, construcción y Steel OEM, Michael construyó una profunda experiencia en gestión de carteras, riesgo crediticio, modelado financiero y supervisión de programas a gran escala. Ha gestionado carteras de más de <b>US$ 365 millones<\/b>, logrando crecimiento, disciplina de riesgo y relaciones institucionales duraderas en todo el mundo.", "5cb9f3b4": "Más recientemente, Michael se ha orientado al <b>diseño de producto y la arquitectura de flujos de trabajo con I.A.<\/b> — ingeniería de sistemas inteligentes que automatizan procesos complejos, aceleran decisiones y escalan con ambición en diversos sectores, como artes y entretenimiento, banca, seguros, moda y mucho más.", "4862750e": "Licenciatura en Administración de Empresas, Cum Laude · Virginia Union University", "9dc01448": "Cursos de posgrado · Finanzas Internacionales · American University", "f425f712": "Cursos de posgrado · Arquitectura de Flujos de Trabajo con I.A.", "422ebe6d": "Lee la historia completa →", "4038d5a8": "Experiencia", "e2b8278d": "30+ años", "b4d063e7": "Cartera gestionada", "bb038cf7": "US$ 365 M+", "eb47c658": "Sectores", "128bbb3e": "Seguros · Construcción · Banca · Steel OEM · Artes y Entretenimiento · Tecnología e IA", "d607757d": "El equipo <span class=\"jp\">職人<\/span>", "69c95767": "Construida por <em>especialistas.<\/em>", "bae8cad3": "Ikigai cuenta con programadores experimentados, diseñadores UX/UI e ingenieros de flujos de trabajo con I.A. — cada uno un artesano, juntos una capacidad completa.", "1f7885fd": "Programadores Experimentados", "b73220b0": "Ingenieros full-stack en mobile, backend y nube — entregando código de alto rendimiento y calidad de producción en cada proyecto.", "9d9621f2": "Diseñadores UX / UI", "a01f7688": "Diseñadores de interfaces que equilibran refinamiento visual y precisión funcional — experiencias tan intuitivas como distintivas.", "8599dc72": "Ingenieros de Flujos de Trabajo con I.A.", "c2180d6d": "Especialistas en automatización inteligente, integración de LLM y orquestación de procesos — diseñando cómo operan las organizaciones modernas.", "90cc4532": "Ikigai no solo construyó nuestra plataforma — transformó por completo nuestra forma de pensar sobre la tecnología.", "04ce06ea": "Cliente socio · Miami, Florida", "ab358b78": "¿Listo para construir<br/>algo <em>extraordinario?<\/em>", "7c83a4b5": "Hablemos de tu visión y tracemos el camino a seguir.", "b31c283b": "Iniciar la conversación", "e14a6768": "Ve nuestros proyectos", "e9a6307d": "¿Qué te gustaría construir?", "4da22ff5": "Elige todo lo que corresponda.", "b38a4f5f": "Diseño de flujos de trabajo con I.A.", "401f0d2b": "Diseño de producto y UX/UI", "33d65615": "Licenciamiento de PI o alianza", "bf086eb4": "Otra cosa", "70913a73": "¿Dónde estás hoy?", "21f45ac1": "Elige la opción más cercana.", "5f879a66": "Una idea", "0f32dda6": "Diseños o un prototipo", "79cf43c0": "Un producto en el mercado", "89181876": "Escalando un negocio existente", "c9bc3cec": "Plazo e inversión", "9fea5b81": "Un rango aproximado basta. Lo afinaremos juntos.", "c68e5cd2": "En 30 días", "e6315618": "1 a 3 meses", "a2592a5f": "3 a 6 meses", "b40c44e3": "Solo explorando", "54071b6b": "Menos de US$ 25 mil", "2f338735": "US$ 25 mil a US$ 100 mil", "c2e1bc13": "US$ 100 mil a US$ 250 mil", "8d50256d": "US$ 250 mil o más", "b84b6424": "Cuéntanos sobre tu visión", "a9d0a343": "¿Qué quieres lograr y qué se ha interpuesto en el camino?", "5f99801e": "Tu visión", "ba84b6b9": "¿Cómo te contactamos?", "35ef4c33": "El equipo de Michael responde en un plazo de dos días hábiles.", "f11b368c": "Nombre completo", "bcc254b5": "Teléfono", "ce8ae9da": "Correo electrónico", "8a581d98": "Empresa (opcional)", "0557fa92": "Atrás", "a0bfb8e5": "Continuar", "2d439011": "Gracias.", "7a2b1374": "Enviar por correo", "d6ecb6c3": "Copiar resumen", "d3d2e617": "Cerrar", "21b6aa9a": "Sobre nosotros <span class=\"jp\">私たち<\/span>", "f5144ba6": "Experiencia en la que puedes <em>confiar.<\/em>", "6e75e6f4": "Tres décadas en finanzas y riesgo. Ahora construyendo los sistemas inteligentes y las plataformas sobre las que operan las empresas modernas.", "378ca739": "Nuestra historia", "e79c6603": "Conoce al equipo", "de7a22a0": "Formación", "a4bbe2f7": "Licenciatura en Administración de Empresas, Cum Laude", "5af9abfe": "Cursos de posgrado", "590667ca": "Finanzas Internacionales · Arquitectura de Flujos de Trabajo con I.A.", "f107f5a9": "Designación", "f067fd4c": "Lo que nos guía <span class=\"jp\">指針<\/span>", "334ffb32": "Tres principios. <em>Cada<\/em> proyecto.", "261addf7": "Propósito", "03f9f270": "Todo sistema comienza con una razón de ser. Empezamos por el porqué debe existir una plataforma y luego construimos hacia ello.", "be5edab5": "Precisión", "8b3fc25d": "Rigor de tres décadas gestionando riesgo — aplicado a la arquitectura, las interfaces y la automatización.", "d64fc815": "Oficio", "e5067f26": "Especialistas que cuidan cada detalle, porque los detalles son lo que sienten los usuarios — y los inversores."}},J={"pt": {"Step {a} of {b}": "Etapa {a} de {b}", "Continue": "Continuar", "Send": "Enviar", "Complete": "Concluído", "Choose at least one option.": "Escolha pelo menos uma opção.", "Choose where you are today.": "Escolha onde você está hoje.", "Choose a timeline and a budget range.": "Escolha um prazo e uma faixa de investimento.", "Add a few words about your vision.": "Escreva algumas palavras sobre a sua visão.", "Enter a valid phone number.": "Informe um telefone válido.", "Thank you. We have received your message.": "Obrigado. Recebemos a sua mensagem.", "We will contact you shortly. To make sure it reaches us right away, send a copy by email to contact@ikigai.com.": "Entraremos em contato em breve. Para garantir que chegue até nós imediatamente, envie uma cópia por e-mail para contact@ikigai.com.", "Enter your name.": "Informe seu nome.", "Enter a valid email address.": "Informe um e-mail válido.", "Thank you. One last step.": "Obrigado. Falta um último passo.", "Send this by email to contact@ikigai.com so it reaches the team. Your answers are filled in for you.": "Envie isto por e-mail para contact@ikigai.com para que chegue à equipe. Suas respostas já estão preenchidas.", "Copied": "Copiado", "Copy summary": "Copiar resumo"}, "es": {"Step {a} of {b}": "Paso {a} de {b}", "Continue": "Continuar", "Send": "Enviar", "Complete": "Completo", "Choose at least one option.": "Elige al menos una opción.", "Choose where you are today.": "Elige dónde estás hoy.", "Choose a timeline and a budget range.": "Elige un plazo y un rango de inversión.", "Add a few words about your vision.": "Escribe unas palabras sobre tu visión.", "Enter a valid phone number.": "Ingresa un teléfono válido.", "Thank you. We have received your message.": "Gracias. Hemos recibido tu mensaje.", "We will contact you shortly. To make sure it reaches us right away, send a copy by email to contact@ikigai.com.": "Nos pondremos en contacto contigo en breve. Para asegurarnos de que nos llegue de inmediato, envía una copia por correo a contact@ikigai.com.", "Enter your name.": "Ingresa tu nombre.", "Enter a valid email address.": "Ingresa un correo electrónico válido.", "Thank you. One last step.": "Gracias. Un último paso.", "Send this by email to contact@ikigai.com so it reaches the team. Your answers are filled in for you.": "Envía esto por correo a contact@ikigai.com para que llegue al equipo. Tus respuestas ya están completas.", "Copied": "Copiado", "Copy summary": "Copiar resumen"}},KEY='ikigai-lang',cur='en',SVGNS='http://www.w3.org/2000/svg';
+  window.__tr=function(s){return (J[cur]&&J[cur][s])||s};
+  function setEl(el,l){
+    var svg=el.namespaceURI===SVGNS;
+    if(el.__en===undefined)el.__en=svg?el.textContent:el.innerHTML;
+    var t=l!=='en'&&T[l]?T[l][el.getAttribute('data-i')]:undefined;
+    if(t===undefined)t=el.__en;
+    if(svg)el.textContent=t;else el.innerHTML=t;
+  }
+  function setLang(l,save){
+    cur=l;
+    var els=document.querySelectorAll('[data-i]');
+    for(var i=0;i<els.length;i++)setEl(els[i],l);
+    document.documentElement.lang=l==='pt'?'pt-BR':l;
+    var bs=document.querySelectorAll('.lang button');
+    for(var j=0;j<bs.length;j++)bs[j].setAttribute('aria-pressed',bs[j].getAttribute('data-lang')===l?'true':'false');
+    if(save){try{localStorage.setItem(KEY,l)}catch(e){}}
+    document.dispatchEvent(new CustomEvent('langchange',{detail:l}));
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.lang button');
+    if(b)setLang(b.getAttribute('data-lang'),true);
+  });
+  var start='en';
+  try{var s=localStorage.getItem(KEY);if(s==='en'||s==='pt'||s==='es')start=s;
+    else{var n=(navigator.language||'').slice(0,2);if(n==='pt'||n==='es')start=n}}catch(e){}
+  if(start!=='en')setLang(start,false);
+})();
+</script>
+
+
+
+</body></html>
